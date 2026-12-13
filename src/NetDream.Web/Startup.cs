@@ -165,7 +165,7 @@ namespace NetDream.Web
                 options => options.UseMySql(connectString, serverVersion, builder =>
                 {
                     // 允许主键使用 in 查询
-                    builder.TranslateParameterizedCollectionsToConstants();
+                    builder.UseParameterizedCollectionMode(ParameterTranslationMode.Parameter);
                 })
 #if DEBUG
                 .LogTo(Console.WriteLine, LogLevel.Information)

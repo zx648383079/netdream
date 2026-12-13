@@ -3,7 +3,7 @@
   <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
         <Nullable>enable</Nullable>
-	    <LangVersion>14</LangVersion>
+	    <LangVersion>15</LangVersion>
 	    <AssemblyName>NetDream.Modules.$(MSBuildProjectName)</AssemblyName>
 	    <RootNamespace>NetDream.Modules.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
   </PropertyGroup>
