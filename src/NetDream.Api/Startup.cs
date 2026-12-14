@@ -2,6 +2,7 @@ using Duende.IdentityModel;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,17 +13,17 @@ using Microsoft.Net.Http.Headers;
 using MySqlConnector;
 using NetDream.Api.Base.Http;
 using NetDream.Api.Base.Middleware;
+using NetDream.Api.LongPolling;
 using NetDream.Api.Models;
 using NetDream.Modules.Article;
 using NetDream.Modules.Auth;
 using NetDream.Modules.Chat;
-using NetDream.Modules.Contact;
 using NetDream.Modules.Comment;
+using NetDream.Modules.Contact;
 using NetDream.Modules.Counter;
 using NetDream.Modules.Document;
 using NetDream.Modules.Finance;
 using NetDream.Modules.Forum;
-using NetDream.Modules.Storage;
 using NetDream.Modules.Gzo;
 using NetDream.Modules.MessageService;
 using NetDream.Modules.MicroBlog;
@@ -33,6 +34,7 @@ using NetDream.Modules.OpenPlatform;
 using NetDream.Modules.OpenPlatform.Http;
 using NetDream.Modules.Plan;
 using NetDream.Modules.SEO;
+using NetDream.Modules.Storage;
 using NetDream.Modules.Team;
 using NetDream.Modules.UserAccount;
 using NetDream.Modules.UserIdentity;
@@ -154,6 +156,7 @@ namespace NetDream.Api
             services.AddMemoryCache();
             services.AddHttpContextAccessor();
             services.AddEventBus();
+            services.AddLongPolling();
             services.AddOpenApi();
         }
 
@@ -163,8 +166,16 @@ namespace NetDream.Api
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+            } else
+            {
+                app.UseHttpsRedirection();
             }
-    
+
+            app.UseForwardedHeaders(new ForwardedHeadersOptions
+            {
+                ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+            });
+
             app.UseCors();
             app.UseRouting();
             app.UseAuthentication();

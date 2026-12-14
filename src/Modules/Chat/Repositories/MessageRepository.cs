@@ -81,23 +81,21 @@ namespace NetDream.Modules.Chat.Repositories
         }
 
 
-        public IOperationResult<MessageEntity> SendText(int itemType, 
-            int id, 
-            string content) {
+        public IOperationResult<MessageEntity> SendText(MessageTextForm data) {
             var extraRules = new List<LinkExtraRule>();
-            if (itemType > 0)
+            if (data.Type > 0)
             {
                 // 只有群才能at 群人名
-                extraRules.AddRange(teamStore.At(ruler, content, id));
+                extraRules.AddRange(teamStore.At(ruler, data.Content, data.Id));
             }
-            extraRules.AddRange(ruler.FormatEmoji(content));
-            return Send(itemType, id, client.UserId,
-                TYPE_TEXT, content, [..extraRules]);
+            extraRules.AddRange(ruler.FormatEmoji(data.Content));
+            return Send(data.Type, data.Id, client.UserId,
+                TYPE_TEXT, data.Content, [..extraRules]);
         }
 
         
 
-        public MessageEntity[] SendImage(int itemType, 
+        public MessageEntity[] SendImage(byte itemType, 
             int id,
             IUploadFileCollection items) {
             var images = fileStore.UploadImages(client.UserId, items);
@@ -113,7 +111,7 @@ namespace NetDream.Modules.Chat.Repositories
                 }).ToArray());
         }
 
-        public IOperationResult<MessageEntity> SendFile(int itemType,
+        public IOperationResult<MessageEntity> SendFile(byte itemType,
             int id,
             IUploadFile file) {
             var res = fileStore.UploadFile(client.UserId, file);
@@ -128,7 +126,7 @@ namespace NetDream.Modules.Chat.Repositories
                 ]);
         }
 
-        public IOperationResult<MessageEntity> SendVideo(int itemType,
+        public IOperationResult<MessageEntity> SendVideo(byte itemType,
             int id,
             IUploadFile file) {
             var res = fileStore.UploadVideo(client.UserId, file);
@@ -143,7 +141,7 @@ namespace NetDream.Modules.Chat.Repositories
                 ]);
         }
 
-        public IOperationResult<MessageEntity> SendAudio(int itemType, 
+        public IOperationResult<MessageEntity> SendAudio(byte itemType, 
             int id,
             IUploadFile file) {
             var res = fileStore.UploadAudio(client.UserId, file);
@@ -158,9 +156,9 @@ namespace NetDream.Modules.Chat.Repositories
                 ]);
         }
 
-        public IOperationResult<MessageEntity> Send(int itemType,
+        public IOperationResult<MessageEntity> Send(byte itemType,
             int id,
-            int user, int type,
+            int user, byte type,
             string content,
             LinkExtraRule[]? extraRule = null) 
         {
@@ -190,7 +188,7 @@ namespace NetDream.Modules.Chat.Repositories
         /// <param name="data"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public MessageEntity[] SendBatch(int itemType, int id, 
+        public MessageEntity[] SendBatch(byte itemType, int id, 
             int user, 
             params MessageForm[] data) 
         {
@@ -201,7 +199,7 @@ namespace NetDream.Modules.Chat.Repositories
                 {
                     Type = item.Type,
                     Content = item.Content,
-                    ItemId = item.ItemId,
+                    ItemId = item.Id,
                     ReceiveId = itemType < 1 ? id : 0,
                     GroupId = itemType < 1 ? 0 : id,
                     UserId = user,

@@ -2,8 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using NetDream.Api.Base.Http;
 using NetDream.Modules.Chat.Repositories;
-using NetDream.Modules.Note.Forms;
-using NetDream.Modules.Note.Models;
 using NetDream.Modules.OpenPlatform;
 
 namespace NetDream.Api.Controllers.OnlineChat

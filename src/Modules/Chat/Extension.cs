@@ -20,6 +20,7 @@ namespace NetDream.Modules.Chat
 
             service.AddTransient<INotificationHandler<CancelAccount>, CancelAccountListener>();
             service.AddTransient<INotificationHandler<DisbandTeam>, DisbandTeamListener>();
+            service.AddTransient<IRequestHandler<Forms.SendTextRequest, bool>, SendTextRequestHandler>();
         }
 
         internal static IQueryable<ListLabelItem> SelectAs(this IQueryable<FriendClassifyEntity> query)

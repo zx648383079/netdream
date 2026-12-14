@@ -1,7 +1,10 @@
 using Microsoft.Extensions.DependencyInjection;
 using NetDream.Modules.MessageService.Entities;
+using NetDream.Modules.MessageService.Listeners;
 using NetDream.Modules.MessageService.Models;
 using NetDream.Modules.MessageService.Repositories;
+using NetDream.Shared.Events;
+using NetDream.Shared.Events.Notifications;
 using NetDream.Shared.Interfaces;
 using System.Linq;
 
@@ -14,6 +17,9 @@ namespace NetDream.Modules.MessageService
             service.AddScoped<IMessageProtocol, MessageProtocol>();
             service.AddScoped<MessageRepository>();
             service.AddScoped<StatisticsRepository>();
+
+            service.AddTransient<IRequestHandler<SendTextRequest, bool>, SendTextRequestHandler>();
+            service.AddTransient<IRequestHandler<SendCodeRequest, bool>, SendCodeRequestHandler>();
         }
 
         internal static IQueryable<LogListItem> SelectAs(this IQueryable<LogEntity> query)

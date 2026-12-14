@@ -6,8 +6,6 @@ using NetDream.Modules.Chat.Forms;
 using NetDream.Modules.Chat.Models;
 using NetDream.Modules.Chat.Repositories;
 using NetDream.Modules.OpenPlatform;
-using NetDream.Shared.Interfaces;
-using NetDream.Shared.Models;
 
 namespace NetDream.Api.Controllers.OnlineChat
 {
@@ -38,9 +36,9 @@ namespace NetDream.Api.Controllers.OnlineChat
         [Route("[action]")]
         [ProducesResponseType(typeof(MessageListItem), 200)]
         [ProducesResponseType(typeof(FailureResponse), 404)]
-        public IActionResult SendText(int type, int id, string content)
+        public IActionResult SendText([FromBody] MessageTextForm data)
         {
-            var res = repository.SendText(type, id, content);
+            var res = repository.SendText(data);
             if (!res.Succeeded)
             {
                 return RenderFailure(res.Message);
@@ -52,7 +50,7 @@ namespace NetDream.Api.Controllers.OnlineChat
         [Route("[action]")]
         [ProducesResponseType(typeof(DataResponse<MessageListItem>), 200)]
         [ProducesResponseType(typeof(FailureResponse), 404)]
-        public IActionResult SendImage(int type, int id, IFormFileCollection file)
+        public IActionResult SendImage(byte type, int id, IFormFileCollection file)
         {
             return RenderData(repository.SendImage(type, id, new FormUploadFileCollection(file)));
         }
@@ -61,7 +59,7 @@ namespace NetDream.Api.Controllers.OnlineChat
         [Route("[action]")]
         [ProducesResponseType(typeof(MessageListItem), 200)]
         [ProducesResponseType(typeof(FailureResponse), 404)]
-        public IActionResult SendVideo(int type, int id, IFormFile file)
+        public IActionResult SendVideo(byte type, int id, IFormFile file)
         {
             var res = repository.SendVideo(type, id, new FormUploadFile(file));
             if (!res.Succeeded)
@@ -75,7 +73,7 @@ namespace NetDream.Api.Controllers.OnlineChat
         [Route("[action]")]
         [ProducesResponseType(typeof(MessageListItem), 200)]
         [ProducesResponseType(typeof(FailureResponse), 404)]
-        public IActionResult SendAudio(int type, int id, IFormFile file)
+        public IActionResult SendAudio(byte type, int id, IFormFile file)
         {
             var res = repository.SendAudio(type, id, new FormUploadFile(file));
             if (!res.Succeeded)
@@ -89,7 +87,7 @@ namespace NetDream.Api.Controllers.OnlineChat
         [Route("[action]")]
         [ProducesResponseType(typeof(MessageListItem), 200)]
         [ProducesResponseType(typeof(FailureResponse), 404)]
-        public IActionResult SendFile(int type, int id, IFormFile file)
+        public IActionResult SendFile(byte type, int id, IFormFile file)
         {
             var res = repository.SendFile(type, id, new FormUploadFile(file));
             if (!res.Succeeded)

@@ -9,6 +9,7 @@ using NetDream.Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Net.WebSockets;
 using System.Security.Claims;
 using System.Threading.Tasks;
 
@@ -79,6 +80,13 @@ namespace NetDream.Razor.Base.Http
         public string ClientName { get; private set; } = "web";
 
         public int Now { get; private set; } = TimeHelper.TimestampNow();
+
+        public bool IsWebSocketRequest => _context?.WebSockets.IsWebSocketRequest == true;
+
+        public async Task<WebSocket> AcceptWebSocketAsync()
+        {
+            return await _context!.WebSockets.AcceptWebSocketAsync();
+        }
 
         public bool TryGetUser([NotNullWhen(true)] out IUserProfile? user)
         {

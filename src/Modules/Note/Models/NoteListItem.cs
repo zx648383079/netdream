@@ -10,10 +10,13 @@ namespace NetDream.Modules.Note.Models
         public string Html { get; set; } = string.Empty;
 
         public int UserId { get; set; }
+        public int TopicId { get; set; }
 
         public int CreatedAt { get; set; }
 
         public IUser? User { get; set; }
+
+        public IListArticleItem? Topic { get; set; }
 
         public NoteListItem()
         {

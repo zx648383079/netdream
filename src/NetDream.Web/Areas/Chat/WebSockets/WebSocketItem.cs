@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Net.WebSockets;
+﻿using System.Net.WebSockets;
 
 namespace NetDream.Web.Areas.Chat.WebSockets
 {

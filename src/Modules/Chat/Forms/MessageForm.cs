@@ -1,17 +1,21 @@
 ﻿using NetDream.Shared.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace NetDream.Modules.Chat.Forms
 {
-    public class MessageForm
+
+    public class MessageBaseRequest
     {
-        public int Type { get; set; }
+        public byte Type { get; set; }
+
+        public int Id { get; set; }
+    }
+
+    public class MessageTextForm : MessageBaseRequest
+    {
         public string Content { get; set; } = string.Empty;
-        public int ItemId { get; set; }
+    }
+    public class MessageForm : MessageTextForm
+    {
         public LinkExtraRule[]? ExtraRule { get; set; }
     }
 }

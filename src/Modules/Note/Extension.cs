@@ -25,5 +25,18 @@ namespace NetDream.Modules.Note
                 CreatedAt = i.CreatedAt,
             });
         }
+
+        internal static IQueryable<TopicListItem> SelectAs(this IQueryable<TopicEntity> query)
+        {
+            return query.Select(i => new TopicListItem()
+            {
+                Id = i.Id,
+                UserId = i.UserId,
+                Title = i.Title,
+                Description = i.Description,
+                CreatedAt = i.CreatedAt,
+            });
+        }
+
     }
 }

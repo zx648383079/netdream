@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Net.WebSockets;
 using System.Threading.Tasks;
 
 namespace NetDream.Shared.Interfaces
@@ -19,6 +20,10 @@ namespace NetDream.Shared.Interfaces
         public string ClientName { get; }
 
         public int Now { get; }
+
+        public bool IsWebSocketRequest { get; }
+
+        public Task<WebSocket> AcceptWebSocketAsync();
         /// <summary>
         /// 获取当前用户信息
         /// </summary>

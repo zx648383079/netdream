@@ -48,7 +48,7 @@ namespace NetDream.Api.Base.Middleware
 #if !DEBUG
             if (!VerifyRest(model, context))
             {
-                return JsonAsync(context, res.RenderFailure("sign or encrypt error"), 404);
+                return JsonAsync(context, response.RenderFailure("sign or encrypt error"), 404);
             }
 #endif
             if (response is PlatformResponse p)

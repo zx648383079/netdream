@@ -1,7 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using NetDream.Modules.Wallet.Entities;
+using NetDream.Modules.Wallet.Listeners;
 using NetDream.Modules.Wallet.Models;
 using NetDream.Modules.Wallet.Repositories;
+using NetDream.Shared.Events;
 using NetDream.Shared.Interfaces;
 using System.Linq;
 
@@ -12,6 +14,8 @@ namespace NetDream.Modules.Wallet
         public static void ProvideWalletRepositories(this IServiceCollection service)
         {
             service.AddScoped<IWallet, WalletRepository>();
+
+            service.AddTransient<IRequestHandler<PayRequest, PayResult>, PayRequestHandler>();
         }
 
 
